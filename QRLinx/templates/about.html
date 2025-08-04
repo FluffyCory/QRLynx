@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <title>O aplikaci – QR a čárový kód generátor</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #eef2f3;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 1.5em 2em;
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2em auto 4em;
+      padding: 0 1.5em;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    section {
+      margin-bottom: 2.5em;
+    }
+
+    h2 {
+      color: #007bff;
+      margin-bottom: 0.5em;
+      border-bottom: 3px solid #007bff;
+      padding-bottom: 0.3em;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 1.1em;
+      margin-top: 0;
+    }
+
+    ul {
+      margin-top: 0.5em;
+      padding-left: 1.2em;
+    }
+
+    ul li {
+      margin-bottom: 0.5em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5em 1em;
+      font-size: 0.9em;
+      color: #666;
+      background: #f8f9fa;
+      border-top: 1px solid #ddd;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        margin: 1em;
+        padding: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+    
+
+<header style="
+  display: flex; 
+  align-items: center; 
+  padding: 1em 2em; 
+  background: #007bff; 
+  color: white; 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: relative;
+">
+  <button 
+    onclick="window.location.href='/'"
+    style="
+      background: white; 
+      color: #007bff; 
+      border: none; 
+      border-radius: 8px; 
+      padding: 0.4em 1em; 
+      font-size: 1em; 
+      font-weight: 600; 
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,123,255,0.3);
+      transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+      position: absolute;
+      left: 1.5em;
+      top: 50%;
+      transform: translateY(-50%);
+    "
+    onmouseover="this.style.background='#0056b3'; this.style.color='white'; this.style.transform='translateY(-50%) translateY(-2px)';"
+    onmouseout="this.style.background='white'; this.style.color='#007bff'; this.style.transform='translateY(-50%) translateY(0)';"
+  >
+    ← Zpět
+  </button>
+  <h1 style="
+    margin: 0 auto;
+    font-size: 1.5em;
+    font-weight: 600;
+  ">
+    O aplikaci
+  </h1>
+</header>
+
+
+<main>
+  <section>
+    <h2>Co aplikace umí?</h2>
+    <p>
+      Naše aplikace slouží k rychlému a jednoduchému generování QR kódů a čárových kódů, které můžete využít pro různé účely – například:
+    </p>
+    <ul>
+      <li>Generování QR kódů z webových adres (URL) a textových zpráv.</li>
+      <li>Vytváření čárových kódů pro produkty a inventář.</li>
+      <li>Stahování a ukládání vygenerovaných kódů jako obrázky ve formátu PNG.</li>
+      <li>Přehledné a uživatelsky přívětivé rozhraní dostupné jak na desktopu, tak i mobilních zařízeních.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Pro koho je aplikace určena?</h2>
+    <p>
+      Aplikace je vhodná pro:
+    </p>
+    <ul>
+      <li>Podnikatele, kteří potřebují rychle vytvářet čárové kódy pro své produkty.</li>
+      <li>Marketingové specialisty a designéry pracující s QR kódy.</li>
+      <li>Každého, kdo chce rychle a snadno převést text nebo odkaz do QR kódu.</li>
+      <li>Školy, knihovny nebo jiné instituce, které chtějí efektivně organizovat data a přístupy.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Jak aplikace funguje?</h2>
+    <p>
+      Použití je velmi jednoduché:
+    </p>
+    <ul>
+      <li>Vyberte typ kódu, který chcete vytvořit (QR kód z URL, QR kód z textu, čárový kód).</li>
+      <li>Zadejte požadované údaje do příslušného pole.</li>
+      <li>Klikněte na tlačítko „Vygenerovat“.</li>
+      <li>Zobrazí se vám kód, který můžete stáhnout nebo použít přímo z aplikace.</li>
+    </ul>
+  </section>
+</main>
+
+
+
+</body>
+</html>

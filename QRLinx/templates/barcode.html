@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Čárový kód generátor</title>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #eef2f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+      padding: 2.5em;
+      width: 100%;
+      max-width: 500px;
+      transition: all 0.3s ease;
+      margin-top: 100px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1.2em;
+      font-size: 1.6em;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 1.2em;
+      font-weight: 500;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75em;
+      margin-top: 0.3em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    input:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 1.5em;
+      padding: 0.9em;
+      background: #007bff;
+      color: white;
+      font-size: 1em;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .barcode-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .barcode-buttons {
+      margin-top: 1.5em;
+      display: flex;
+      justify-content: space-between;
+      gap: 1em;
+    }
+
+    .barcode-buttons button {
+      flex: 1;
+      background: #28a745;
+    }
+
+    .barcode-buttons button.back {
+      background: #6c757d;
+    }
+
+    .barcode-buttons button:hover {
+      transform: translateY(-2px);
+    }
+
+    svg {
+      margin-top: 1.5em;
+    }
+
+    .hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.98);
+  transition: all 0.4s ease;
+  height: 0;
+  overflow: hidden;
+}
+
+.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  transition: all 0.4s ease;
+  height: auto;
+}
+
+/* Navbar styling */
+/* Navbar styling */
+.navbar {
+  background-color: #007bff;
+  color: white;
+  padding: 1em 2em;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em; /* mezera mezi prvky */
+}
+
+.logo {
+  font-size: 1.4em;
+  font-weight: bold;
+}
+
+/* Tlačítko pro přechod na MailWise */
+.nav-button {
+  background-color: #28a745; /* hezká zelená */
+  color: white;
+  border: none;
+  padding: 0.4em 1em;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+}
+
+.nav-button:hover {
+  background-color: #218838; /* tmavší zelená při hover */
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.nav-toggle span {
+  background: white;
+  height: 3px;
+  width: 25px;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2em;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li > a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  cursor: pointer;
+}
+
+.arrow {
+  font-size: 0.75em;
+  transition: transform 0.3s ease;
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border-radius: 8px;
+  min-width: 220px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: all 0.35s ease;
+  z-index: 999;
+}
+
+.submenu li a {
+  color: #333;
+  padding: 0.75em 1em;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.submenu li a:hover {
+  background-color: #f2f2f2;
+}
+
+.has-submenu.open .submenu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.has-submenu.open .arrow {
+  transform: rotate(180deg);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #007bff;
+    padding: 1em 2em;
+    gap: 1em;
+    display: none;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .submenu {
+    position: static;
+    background-color: #f8f9fa;
+    box-shadow: none;
+    border-radius: 0;
+    margin-top: 0.5em;
+  }
+
+  .submenu li a {
+    color: #007bff;
+    padding-left: 2em;
+  }
+
+  /* Skrytí tlačítka v mobilu, aby zůstal jen hamburger */
+  .nav-button {
+    display: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+ <!-- Navigace -->
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="logo">🔐 Generátor</div>
+
+
+    
+      <!-- Hamburger -->
+      <div class="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation menu" role="button" tabindex="0">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Navigace -->
+      <ul class="nav-links" id="navLinks" role="menu">
+        <li class="has-submenu" role="none">
+          <a onclick="toggleSubmenu(this)" role="menuitem" tabindex="0">QR kód <span class="arrow">▼</span></a>
+          <ul class="submenu" role="menu">
+            <li><a href="/" role="menuitem" title="Přihlášení">🔑 Přihlášení</a></li>
+            <li><a href="/qr-web" role="menuitem" title="Webová stránka">🌐 Webová stránka</a></li>
+            <li><a href="/qr-txt" role="menuitem" title="Textová zpráva">✉️ Textová zpráva</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu" role="none">
+          <a onclick="toggleSubmenu(this)" role="menuitem" tabindex="0">Čárový kód <span class="arrow">▼</span></a>
+          <ul class="submenu" role="menu">
+            <li><a href="/barcode" role="menuitem" title="Produkt">📦 Produkt</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu" role="none">
+          <a onclick="toggleSubmenu(this)" role="menuitem" tabindex="0">O aplikaci <span class="arrow">▼</span></a>
+          <ul class="submenu" role="menu">
+            <li><a href="/about-us" role="menuitem" title="Co aplikace umí">ℹ️ Co aplikace umí</a></li>
+        </li>
+      </ul>
+      <!--<button class="nav-button" onclick="window.location.href='/mailwise'">Přejít na MailWise</button>-->
+    </div>
+  </nav>
+
+  
+
+  <div class="card">
+    <!-- Vstupní část -->
+    <div id="input-section" class="visible">
+      <h1>Čárový kód generátor</h1>
+      <label for="barcode">Hodnota pro čárový kód</label>
+      <input type="text" id="barcode" placeholder="Např. 1234567890">
+      <button onclick="generateBarcode()">Vygenerovat čárový kód</button>
+    </div>
+
+    <!-- Výstupní část -->
+    <div id="barcode-section" class="hidden">
+      <div class="barcode-view">
+        <h1>📦 Váš čárový kód</h1>
+        <svg id="barcode-svg"></svg>
+        <div class="barcode-buttons">
+          <button class="back" onclick="goBack()">Zpět</button>
+          <button onclick="downloadBarcode()">Stáhnout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function generateBarcode() {
+    const value = document.getElementById("barcode").value.trim();
+    if (!value) {
+      alert("Zadej hodnotu pro čárový kód.");
+      return;
+    }
+
+    JsBarcode("#barcode-svg", value, {
+      format: "CODE128",
+      lineColor: "#000",
+      width: 2,
+      height: 80,
+      displayValue: true
+    });
+
+    // Spustit animovaný přechod
+    document.getElementById("input-section").classList.replace("visible", "hidden");
+    document.getElementById("barcode-section").classList.replace("hidden", "visible");
+  }
+
+  function goBack() {
+    // Přepnout zpět s animací
+    document.getElementById("barcode-section").classList.replace("visible", "hidden");
+    document.getElementById("input-section").classList.replace("hidden", "visible");
+  }
+
+  function downloadBarcode() {
+    const svg = document.getElementById("barcode-svg");
+    const serializer = new XMLSerializer();
+    const source = serializer.serializeToString(svg);
+    const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "barcode.svg";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+
+
+      function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('show');
+    }
+
+    function toggleSubmenu(el) {
+      const parent = el.closest('.has-submenu');
+      const all = document.querySelectorAll('.has-submenu');
+
+      all.forEach(item => {
+        if (item !== parent) item.classList.remove('open');
+      });
+
+      parent.classList.toggle('open');
+    }
+
+    // Zavření submenu při kliknutí mimo
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.has-submenu') && !e.target.closest('.nav-toggle')) {
+        document.querySelectorAll('.has-submenu').forEach(item => item.classList.remove('open'));
+      }
+    });
+</script>
+</body>
+</html>
